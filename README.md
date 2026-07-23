@@ -1,6 +1,6 @@
 # Git cheat sheet
 
-Hoja de ayuda con comandos de git que cualquier desarrollador probria necesitar
+Hoja de ayuda con comandos de git separados por utilidad
 
 - [Inizializar repositorio](#inizializar-repositorio)
 - [Ver cambios en working tree](#ver-cambios-en-working-tree)
@@ -8,6 +8,8 @@ Hoja de ayuda con comandos de git que cualquier desarrollador probria necesitar
 - [Etiquetar cambios con commit](#etiquetar-cambios-con-commit)
 - [Actualizar repositorio](#actualizar-repositorio)
 - [Branches](#branches)
+- [Stash](#stash)
+- [Worktrees](#worktrees)
 
 ## Inizializar repositorio
 
@@ -97,6 +99,50 @@ Cambia de rama
 git switch feature-branch
 ```
 
+Renombra la rama actual
+
 ```bash
 git branch -M main
+```
+
+Nota:
+
+> Una posible nomenclatura a usar para nombrar ramas: `feature/sales-view`
+
+## Stash
+
+Push agrega los archivos detectados como modificados, si se quiere agregar los untracked usar `-u`
+
+```bash
+git stash push
+git stash push -u -m "cambios_temporales"
+```
+
+```bash
+git stash pop
+git stash pop cambios_temporales
+```
+
+## Worktrees
+
+Permite tener multiples directorios de trabajo apuntando a diferentes ramas sin necesidad de andar haciendo checkouts
+
+Lista worktrees
+
+```bash
+git worktree list
+```
+
+Agrega un worktree
+
+```bash
+git worktree add ../project-ft1 branch-name1
+git worktree add -b branch-name2 ../project-ft2
+```
+
+Remueve un worktree
+
+```bash
+git worktree remove project-ft1
+git worktree remove ../project-ft2
 ```
